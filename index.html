@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>NEXUS OSINT — Public Intelligence Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">N</div><div><b>NEXUS</b><small>OSINT TOOLKIT</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-view="overview">◈ <span>Overview</span></button>
+      <button class="nav" data-view="domain">◎ <span>Domain & DNS</span></button>
+      <button class="nav" data-view="ip">⌁ <span>IP Lookup</span></button>
+      <button class="nav" data-view="email">✉ <span>Email Check</span></button>
+      <button class="nav" data-view="username">⌕ <span>Username Search</span></button>
+      <button class="nav" data-view="metadata">▧ <span>File Metadata & Hash</span></button>
+      <button class="nav" data-view="rdap">◉ <span>RDAP / WHOIS</span></button>
+      <button class="nav" data-view="subdomains">⌘ <span>Subdomain Discovery</span></button>
+      <button class="nav" data-view="webcheck">⌂ <span>Website Checks</span></button>
+      <button class="nav" data-view="url">↗ <span>URL Analyzer</span></button>
+      <button class="nav" data-view="dnssec">◈ <span>DNS Security Audit</span></button>
+      <button class="nav" data-view="texttools">⌗ <span>Hash & Text Tools</span></button>
+      <button class="nav" data-view="compare">⇄ <span>Domain Compare</span></button>
+      <button class="nav" data-view="report">▣ <span>Report Center</span></button>
+      <button class="nav" data-view="history">▤ <span>Investigation History</span></button>
+      <div class="sidebar-foot"><span class="dot"></span> LOCAL WORKSPACE<br><small>Data tersimpan di perangkat ini</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div><div class="eyebrow">PUBLIC-SOURCE INTELLIGENCE</div><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="status"><i></i> READY</span><button class="btn btn-ghost" id="exportAll">↓ Export data</button></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="hero">
+          <div><div class="eyebrow cyan">NEXUS INTELLIGENCE SUITE</div><h2>Research the public web.<br><em>Stay in control.</em></h2><p>Toolkit OSINT lokal untuk pemeriksaan aset, domain, DNS, IP publik, dan metadata file yang kamu miliki atau berwenang periksa.</p><button class="btn btn-primary" data-goto="domain">Mulai pemeriksaan <b>→</b></button></div>
+          <div class="hero-orbit"><div class="orbit o1"></div><div class="orbit o2"></div><div class="core">N</div><span class="orbit-tag t1">DNS</span><span class="orbit-tag t2">PUBLIC DATA</span><span class="orbit-tag t3">LOCAL DB</span></div>
+        </div>
+        <div class="stats">
+          <article class="stat"><span>INVESTIGATIONS</span><b id="statCount">0</b><small>Catatan tersimpan</small></article>
+          <article class="stat"><span>DOMAINS CHECKED</span><b id="statDomains">0</b><small>Domain unik</small></article>
+          <article class="stat"><span>REPORTS READY</span><b id="statReports">JSON / CSV</b><small>Ekspor kapan saja</small></article>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">QUICK ACCESS</div><h3>Tools & modules</h3></div><span class="muted">Pilih modul untuk memulai</span></div>
+        <div class="module-grid">
+          <button class="module-card" data-goto="domain"><span>◎</span><b>Domain & DNS</b><small>DNS records melalui DNS-over-HTTPS</small><i>Open module ↗</i></button>
+          <button class="module-card" data-goto="ip"><span>⌁</span><b>IP Lookup</b><small>Info jaringan dan lokasi perkiraan IP publik</small><i>Open module ↗</i></button>
+          <button class="module-card" data-goto="email"><span>✉</span><b>Email Check</b><small>Validasi format dan pemeriksaan dasar</small><i>Open module ↗</i></button>
+          <button class="module-card" data-goto="metadata"><span>▧</span><b>File Metadata</b><small>Detail file lokal tanpa mengunggahnya</small><i>Open module ↗</i></button>
+        </div>
+        <div class="notice"><b>⚑ Batas penggunaan</b><p>Gunakan hanya untuk aset milikmu, audit yang diizinkan, dan sumber publik. Hasil lokasi IP bersifat perkiraan, bukan alamat rumah. NEXUS tidak membongkar NIK, data kependudukan, kata sandi, atau identitas privat.</p></div>
+      </section>
+
+      <section class="view" id="view-domain">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 01</div><h2>Domain & DNS Intelligence</h2><p>Periksa record DNS publik dari domain yang kamu miliki atau berwenang audit.</p></div><div class="panel-icon">◎</div></div>
+        <form class="panel form-panel" id="domainForm"><label for="domainInput">DOMAIN NAME</label><div class="input-row"><input id="domainInput" placeholder="example.com" autocomplete="url" required><button class="btn btn-primary">Scan DNS</button></div><small class="hint">Masukkan nama domain saja, tanpa http:// atau path.</small></form>
+        <div id="domainResult" class="result-area"></div>
+      </section>
+
+      <section class="view" id="view-ip">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 02</div><h2>Public IP Intelligence</h2><p>Informasi jaringan dasar untuk alamat IP publik. Tidak menerima IP privat/lokal.</p></div><div class="panel-icon">⌁</div></div>
+        <form class="panel form-panel" id="ipForm"><label for="ipInput">PUBLIC IP ADDRESS</label><div class="input-row"><input id="ipInput" placeholder="8.8.8.8" inputmode="decimal" required><button class="btn btn-primary">Lookup IP</button></div><small class="hint">Hanya untuk IP milikmu atau yang penggunaannya telah diizinkan.</small></form>
+        <div id="ipResult" class="result-area"></div>
+      </section>
+
+      <section class="view" id="view-email">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 03</div><h2>Email Format Check</h2><p>Validasi format alamat email dan domain MX secara terbatas. Tidak mengungkap pemilik akun atau memeriksa inbox.</p></div><div class="panel-icon">✉</div></div>
+        <form class="panel form-panel" id="emailForm"><label for="emailInput">EMAIL ADDRESS</label><div class="input-row"><input id="emailInput" type="email" placeholder="nama@example.com" required><button class="btn btn-primary">Validate</button></div><small class="hint">Periksa alamat email milikmu sendiri atau yang penggunaannya telah diizinkan.</small></form>
+        <div id="emailResult" class="result-area"></div>
+      </section>
+
+      <section class="view" id="view-username">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 04</div><h2>Public Username Search</h2><p>Buat tautan pencarian profil publik. Hasil harus diperiksa manual; username yang sama belum tentu orang yang sama.</p></div><div class="panel-icon">⌕</div></div>
+        <form class="panel form-panel" id="usernameForm"><label for="usernameInput">USERNAME</label><div class="input-row"><input id="usernameInput" placeholder="contoh_username" required maxlength="40"><button class="btn btn-primary">Build search links</button></div><small class="hint">Jangan gunakan untuk mengidentifikasi, menguntit, atau mengumpulkan data pribadi seseorang.</small></form>
+        <div id="usernameResult" class="result-area"></div>
+      </section>
+
+      <section class="view" id="view-metadata">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 05</div><h2>Local File Metadata</h2><p>Periksa nama, ukuran, tipe, dan tanggal file langsung di browser. File tidak dikirim ke server.</p></div><div class="panel-icon">▧</div></div>
+        <div class="panel form-panel"><label for="fileInput">SELECT LOCAL FILE</label><input id="fileInput" type="file"><small class="hint">Metadata EXIF/GPS tidak diekstrak. File tetap di perangkat; SHA-256 dihitung lokal.</small></div>
+        <div id="fileResult" class="result-area"></div>
+      </section>
+
+      <section class="view" id="view-rdap">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 06</div><h2>RDAP Registration Lookup</h2><p>Informasi registrasi domain publik dari layanan RDAP. Data bisa disamarkan oleh registrar.</p></div><div class="panel-icon">◉</div></div>
+        <form class="panel form-panel" id="rdapForm"><label for="rdapInput">DOMAIN</label><div class="input-row"><input id="rdapInput" placeholder="example.com" required><button class="btn btn-primary">Lookup RDAP</button></div></form>
+        <div id="rdapResult" class="result-area"></div>
+      </section>
+      <section class="view" id="view-subdomains">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 07</div><h2>Certificate Transparency</h2><p>Menemukan hostname yang tercatat pada sertifikat TLS publik. Ini bukan pemindaian host aktif.</p></div><div class="panel-icon">⌘</div></div>
+        <form class="panel form-panel" id="subdomainForm"><label for="subdomainInput">DOMAIN YANG KAMU KELOLA / DIIZINKAN</label><div class="input-row"><input id="subdomainInput" placeholder="example.com" required><button class="btn btn-primary">Find certificates</button></div></form>
+        <div id="subdomainResult" class="result-area"></div>
+      </section>
+      <section class="view" id="view-webcheck">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 08</div><h2>Public Website Files</h2><p>Periksa robots.txt dan security.txt pada situs yang kamu kelola atau berwenang audit.</p></div><div class="panel-icon">⌂</div></div>
+        <form class="panel form-panel" id="webcheckForm"><label for="webcheckInput">WEBSITE DOMAIN</label><div class="input-row"><input id="webcheckInput" placeholder="example.com" required><button class="btn btn-primary">Check public files</button></div><small class="hint">Browser mungkin membatasi pembacaan lintas-domain (CORS).</small></form>
+        <div id="webcheckResult" class="result-area"></div>
+      </section>
+      <section class="view" id="view-url">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 09</div><h2>URL Analyzer</h2><p>Uraikan komponen URL dan indikator sederhana tanpa mengunjungi tautannya.</p></div><div class="panel-icon">↗</div></div>
+        <form class="panel form-panel" id="urlForm"><label for="urlInput">URL TO ANALYZE</label><div class="input-row"><input id="urlInput" placeholder="https://example.com/path" required><button class="btn btn-primary">Analyze URL</button></div></form>
+        <div id="urlResult" class="result-area"></div>
+      </section>
+      <section class="view" id="view-dnssec">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 10</div><h2>DNS Security Audit</h2><p>Periksa record SPF, DMARC, CAA, DNSKEY dan DS yang dipublikasikan untuk domain milikmu.</p></div><div class="panel-icon">◈</div></div>
+        <form class="panel form-panel" id="dnssecForm"><label for="dnssecInput">DOMAIN YANG KAMU KELOLA</label><div class="input-row"><input id="dnssecInput" placeholder="example.com" required><button class="btn btn-primary">Audit DNS</button></div></form>
+        <div id="dnssecResult" class="result-area"></div>
+      </section>
+      <section class="view" id="view-texttools">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 11</div><h2>Hash & Text Tools</h2><p>Hitung hash teks dan encode/decode Base64 secara lokal di browser.</p></div><div class="panel-icon">⌗</div></div>
+        <div class="panel form-panel"><label for="textToolInput">TEXT INPUT</label><textarea id="textToolInput" rows="4" placeholder="Masukkan teks..."></textarea><div class="result-actions"><button class="btn btn-primary" id="hashTextBtn">SHA-256</button><button class="btn btn-ghost" id="base64EncodeBtn">Base64 Encode</button><button class="btn btn-ghost" id="base64DecodeBtn">Base64 Decode</button></div><div id="textToolResult" class="result-area"></div></div>
+      </section>
+      <section class="view" id="view-compare">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 12</div><h2>Domain Compare</h2><p>Bandingkan record DNS publik dua domain secara berdampingan.</p></div><div class="panel-icon">⇄</div></div>
+        <form class="panel form-panel" id="compareForm"><label>DOMAIN A & DOMAIN B</label><div class="input-row"><input id="compareA" placeholder="example.com" required><input id="compareB" placeholder="example.org" required><button class="btn btn-primary">Compare</button></div></form>
+        <div id="compareResult" class="result-area"></div>
+      </section>
+      <section class="view" id="view-report">
+        <div class="panel intro-panel"><div><div class="eyebrow cyan">MODULE 13</div><h2>Report Center</h2><p>Ringkasan semua pemeriksaan tersimpan. Ekspor sebagai JSON atau CSV.</p></div><div class="panel-icon">▣</div></div>
+        <div class="panel form-panel"><div class="result-actions"><button class="btn btn-primary" id="reportJson">Export full JSON</button><button class="btn btn-ghost" id="reportCsv">Export CSV</button></div><div id="reportSummary" class="result-area"></div></div>
+      </section>
+      <section class="view" id="view-history">
+        <div class="section-head"><div><div class="eyebrow">LOCAL DATABASE</div><h3>Investigation history</h3></div><button class="btn btn-ghost" id="clearHistory">Clear database</button></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>TYPE</th><th>QUERY</th><th>DATE</th><th>RESULT</th><th></th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty">Belum ada pemeriksaan.</td></tr></tbody></table></div></div>
+      </section>
+
+      <footer> NEXUS OSINT <span>•</span> Browser-based public-source toolkit <span>•</span> v1.0</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
